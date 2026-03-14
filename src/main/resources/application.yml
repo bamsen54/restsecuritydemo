@@ -38,8 +38,8 @@ server:
 
 logging:
   level:
-    org.hibernate.SQL: DEBUG
+    org.hibernate.SQL: ERROR
     org.hibernate.orm.jdbc.bind: TRACE
     org.springframework.web: INFO
     com.zaxxer.hikari: INFO
-    org.springframework.jdbc: DEBUG
+    org.springframework.jdbc: ERROR

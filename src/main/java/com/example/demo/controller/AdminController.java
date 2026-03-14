@@ -1,27 +1,34 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.UpdateRolesDto;
+import com.example.demo.dto.UserRolesDto;
+import com.example.demo.dto.UserWithRolesDto;
+import com.example.demo.repository.AppUserRepository;
+import com.example.demo.service.UserAdminService;
 import jakarta.validation.Valid;
 import org.apache.catalina.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/admin/users")
 public class AdminController {
 
-    private final UserAdminService service;
     private final AppUserRepository appUserRepo;
+    private final UserAdminService service;
 
-    public AdminController(UserAdminService service, AppUserRepository appUserRepo) {
-        this.service = service;
-        this.appUserRepo = appUserRepo;
+    public AdminController(AppUserRepository appUserRepo) {
+        this.appUserRepo      = appUserRepo;
+        this.service = new UserAdminService(appUserRepo);
     }
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
     public List<UserWithRolesDto> listAll(){
-        return appUserRepo.findAll().steam()
+        return appUserRepo.findAll().stream()
                 .map(user -> new UserWithRolesDto(
                         user.getUsername(),
                         user.getRoles()
